@@ -346,12 +346,38 @@ body {
   color: var(--text-primary);
   font-size: 1rem;
   transition: all 0.3s ease;
+  cursor: text;
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.todo-text:hover:not(.completed) {
+  background: rgba(102, 126, 234, 0.05);
 }
 
 .todo-text.completed {
   text-decoration: line-through;
   color: var(--text-secondary);
   opacity: 0.6;
+  cursor: default;
+}
+
+/* Edit mode styles */
+.todo-item.editing {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: var(--container-bg);
+}
+
+.todo-edit-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: inherit;
+  padding: 0.25rem;
 }
 
 .delete-btn {

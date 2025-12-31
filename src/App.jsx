@@ -53,6 +53,14 @@ function App() {
     ))
   }
 
+  const editTodo = (id, newText) => {
+    if (newText.trim()) {
+      setTodos(todos.map(todo =>
+        todo.id === id ? { ...todo, text: newText.trim() } : todo
+      ))
+    }
+  }
+
   const deleteTodo = (id) => {
     setTodos(todos.filter(todo => todo.id !== id))
   }
@@ -167,6 +175,7 @@ function App() {
                       key={todo.id}
                       todo={todo}
                       onToggle={toggleTodo}
+                      onEdit={editTodo}
                       onDelete={deleteTodo}
                     />
                   ))}
@@ -212,6 +221,7 @@ function App() {
                   key={todo.id}
                   todo={todo}
                   onToggle={toggleTodo}
+                  onEdit={editTodo}
                   onDelete={deleteTodo}
                   isDraggable={false}
                 />
